@@ -44,3 +44,21 @@ I built the **Cynbit Architecture Concierge & Project Estimator**—a full-stack
 
 - **Build & Verification:** Verified with `npm run build` (zero TypeScript or Next.js build errors).
 - **Next Steps for Production:** Connect `/api/leads` to Cynbit's CRM/Slack webhook, wire `/api/concierge` to an LLM with Cynbit's case-study embeddings, and embed this component directly into `/contact` and `/services`.
+
+---
+
+## 6. Extra Bugs & Recommended Fixes
+
+During the audit of `cynbit.in`, I also noticed several smaller UX, layout, and copy issues that are quick to fix:
+
+- **Mobile Bottom Dock Overlap (`390x844`):** The floating 5-tab bottom bar overlaps the secondary hero CTA (`View work`) above the fold. **Fix:** Add `pb-24` (or equivalent bottom safe-area padding) to the hero container on mobile.
+- **Desktop Navbar Collapsing on Scroll:** At `1440x900`, scrolling down collapses the full top nav into a hamburger icon, and the open drawer shows double scrollbars. **Fix:** Keep the desktop nav links visible in a sticky header and only use the drawer below `md`/`lg`.
+- **Immediate Newsletter Modal & `"Join Us"` Mismatch:** The *"Architect's Digest"* popup blocks the hero on initial load, and `"Join Us"` in the header opens the newsletter instead of `/careers`. **Fix:** Trigger the newsletter on exit-intent or footer/scroll, and route `"Join Us"` to `/careers`.
+- **Scroll-Gated DOM Hiding:** Below-the-fold sections and footer columns stay invisible until scrolled into view, breaking `Ctrl+F` search and leaving washed-out hero text right after navigation. **Fix:** Keep content mounted in the DOM and use subtle, fast CSS transitions (`duration-200`) instead of hiding entire sections.
+- **`/services` Grid & Contrast:** The 5-card dark-mode tech stack grid leaves `Databases` orphaned on row 3, and badge text has low contrast against the dark card background. **Fix:** Use a 3-column or balanced flex-wrap layout and lighten badge text/borders.
+- **Copy & SEO Metadata:**
+  - `/diaries` `<h1>` reads *"Student Diaries: Unheared Stories"* -> fix to *"Unheard"*.
+  - `/contact` copy reads *"...scaling digitally, Our architects..."* -> fix comma/capitalization.
+  - Most pages append `| Cynbit Technologies` twice in `<title>` -> deduplicate in the root `layout.tsx` metadata template.
+- **High-Friction `/careers` & Competing Internship Funnels:** `/careers` opens a 23-field form upfront, while `/internship` (*"No Assessment Required"*) and `/bitelevate` (`₹3,999` sprint) compete in different links. **Fix:** Use a 2-step lightweight apply flow on `/careers` and unify the internship messaging.
+
