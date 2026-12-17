@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #f7faf9;
+  --bg-card: #ffffff;
+  --bg-mint: #eef6f5;
+  --ink-primary: #0f2426;
+  --ink-muted: #526769;
+  --accent-teal: #0d5c63;
+  --accent-teal-hover: #09464b;
+  --border-subtle: #d9e6e5;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
